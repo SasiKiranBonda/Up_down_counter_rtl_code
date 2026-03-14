@@ -1,0 +1,30 @@
+
+module tb();
+reg clk, rst, up_down;
+wire [3:0] count;
+
+updown_counter uut (
+    .clk(clk),
+    .rst(rst),
+    .up_down(up_down),
+    .count(count)
+);
+
+always #5 clk = ~clk;
+
+initial begin
+  $dumpfile("dump.vcd");
+  $dumpvars();
+    clk = 0;
+    rst = 1;
+    up_down = 1;
+    
+    #10 rst = 0;
+
+    #40 up_down = 0;
+  #40 $finish;
+end
+  initial begin 
+    $monitor("Time=%0t rst=%b up_down=%b count=%b", $time, rst, up_down, count);
+  end
+endmodule
